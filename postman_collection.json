@@ -1,0 +1,29 @@
+{
+  "info": {
+    "name": "Screenshot Suite API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get Screenshot",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8000/screenshot?url={{url}}",
+          "host": [
+            "http://localhost:8000"
+          ],
+          "path": [
+            "screenshot"
+          ],
+          "query": [
+            {
+              "key": "url",
+              "value": "https://example.com"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

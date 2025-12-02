@@ -1,0 +1,34 @@
+
+version: '3.8'
+services:
+  screenshot:
+    build: .
+    container_name: screenshot-service
+    environment:
+      - REDIS_URL=redis://redis:6379/0
+      - POSTGRES_CONN=host=postgres user=postgres password=postgres dbname=screenshots
+      - DB_TYPE=postgres
+      - WEBHOOK_URL=
+    ports:
+      - "8000:8000"
+    depends_on:
+      - redis
+      - postgres
+
+  redis:
+    image: redis:7-alpine
+    container_name: screenshot-redis
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:15-alpine
+    container_name: screenshot-postgres
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=screenshots
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

@@ -1,0 +1,15 @@
+playwright==1.42.1
+selenium==4.11.2
+webdriver-manager==3.8.6
+psycopg2-binary==2.9.11
+mysql-connector-python==8.1.1
+requests==2.31.0
+redis==4.6.0
+rq==1.14.0
+beautifulsoup4==4.12.2
+reportlab==4.0
+fastapi==0.101.2
+uvicorn==0.23.0
+python-dotenv==1.0.0
+prometheus_client==0.18.0
+sentry-sdk==1.22.0
